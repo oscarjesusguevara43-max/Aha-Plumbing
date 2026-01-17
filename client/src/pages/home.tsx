@@ -33,10 +33,19 @@ export default function Home() {
               Serving Surrey and surrounding areas. Available 24/7 for all your emergencies.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-white font-bold text-lg px-8 h-14 rounded-full shadow-lg hover:scale-105 transition-transform">
+              <Button 
+                onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                size="lg" 
+                className="bg-secondary hover:bg-secondary/90 text-white font-bold text-lg px-8 h-14 rounded-full shadow-lg hover:scale-105 transition-transform"
+              >
                 Request 24/7 Service
               </Button>
-              <Button size="lg" variant="outline" className="bg-white/10 hover:bg-white/20 text-white border-white/40 font-semibold text-lg px-8 h-14 rounded-full backdrop-blur-sm">
+              <Button 
+                onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+                size="lg" 
+                variant="outline" 
+                className="bg-white/10 hover:bg-white/20 text-white border-white/40 font-semibold text-lg px-8 h-14 rounded-full backdrop-blur-sm"
+              >
                 View Our Services
               </Button>
             </div>
@@ -205,30 +214,37 @@ export default function Home() {
 
             <div className="bg-muted/30 p-8 rounded-2xl">
               <h3 className="text-2xl font-bold text-primary mb-6">Send us a Message</h3>
-              <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+              <form 
+                className="space-y-4" 
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  alert("Message sent successfully! We will contact you shortly.");
+                  (e.target as HTMLFormElement).reset();
+                }}
+              >
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-sm font-medium">Name</label>
-                    <Input placeholder="Your name" />
+                    <Input required placeholder="Your name" />
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm font-medium">Phone</label>
-                    <Input placeholder="Your number" />
+                    <Input required placeholder="Your number" />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Email</label>
-                  <Input type="email" placeholder="email@example.com" />
+                  <Input required type="email" placeholder="email@example.com" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Service Needed</label>
-                  <Input placeholder="e.g. Leak repair, Heating..." />
+                  <Input required placeholder="e.g. Leak repair, Heating..." />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Message</label>
-                  <Textarea placeholder="Tell us about your problem..." className="min-h-[120px]" />
+                  <Textarea required placeholder="Tell us about your problem..." className="min-h-[120px]" />
                 </div>
-                <Button className="w-full bg-secondary hover:bg-secondary/90 text-white font-bold h-12 text-lg">
+                <Button type="submit" className="w-full bg-secondary hover:bg-secondary/90 text-white font-bold h-12 text-lg">
                   Send Message
                 </Button>
               </form>

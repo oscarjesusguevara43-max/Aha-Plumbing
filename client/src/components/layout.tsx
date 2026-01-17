@@ -42,7 +42,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 {item.label}
               </a>
             ))}
-            <Button className="bg-primary hover:bg-primary/90 text-white gap-2 font-bold shadow-lg shadow-primary/20">
+            <Button 
+              onClick={() => window.location.href = 'tel:6047800790'}
+              className="bg-primary hover:bg-primary/90 text-white gap-2 font-bold shadow-lg shadow-primary/20"
+            >
               <Phone className="w-4 h-4" />
               (604) 780-0790
             </Button>
@@ -67,7 +70,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     {item.label}
                   </a>
                 ))}
-                <Button className="w-full gap-2 bg-primary text-white">
+                <Button 
+                  onClick={() => {
+                    window.location.href = 'tel:6047800790';
+                    setIsOpen(false);
+                  }}
+                  className="w-full gap-2 bg-primary text-white"
+                >
                   <Phone className="w-4 h-4" />
                   Call Now
                 </Button>
